@@ -12,15 +12,18 @@
 
         {# Menu links #}
         <div class="nav-links">
-            {#- On phones only three menu links fit: the last one that isn't the
-                current page gets .nav-link--extra, which the mobile CSS hides. -#}
+            {#- On phones only three menu links fit, so one gets .nav-link--extra, which
+                the mobile CSS hides: /cv when no menu page is open (home, recipes...),
+                otherwise the last link that isn't the current page. -#}
             {%- set_global extra_url = "" -%}
+            {%- set_global any_here = false -%}
             {%- if config.extra.menu | length > 3 -%}
             {%- for item in config.extra.menu -%}
             {%- set u = get_url(path=item.url) -%}
             {%- set here = current_url is defined and current_url is starting_with(u) and u != config.base_url -%}
-            {%- if not here %}{% set_global extra_url = u %}{% endif -%}
+            {%- if here %}{% set_global any_here = true %}{% else %}{% set_global extra_url = u %}{% endif -%}
             {%- endfor -%}
+            {%- if not any_here %}{% set_global extra_url = get_url(path="/cv") %}{% endif -%}
             {%- endif %}
             {% for item in config.extra.menu %}
             {% set item_url = get_url(path=item.url) %}

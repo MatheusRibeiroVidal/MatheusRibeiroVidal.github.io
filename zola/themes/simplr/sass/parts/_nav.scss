@@ -174,8 +174,11 @@ html.light .search-btn img { filter: none; }
     order: 3;
     width: 100%;
     gap: 0;
-    flex-wrap: wrap;  // allow link chips to wrap on very narrow screens
+    flex-wrap: nowrap;  // keep the menu on one line
+    min-width: 0;
   }
+
+  .nav-link { white-space: nowrap; }
 
   .nav-link {
     font-size: 0.8rem;
@@ -184,6 +187,12 @@ html.light .search-btn img { filter: none; }
 
   // Hide socials on very small screens to avoid crowding
   .nav-social { display: none; }
+}
+
+// Phones (and large text sizes): only three menu links, so the header stays on one line.
+// The template marks the one to drop as .nav-link--extra.
+@media (max-width: 600px) {
+  .nav-link--extra { display: none; }
 }
 
 // Extra-small phones: prevent brand text from being truncated

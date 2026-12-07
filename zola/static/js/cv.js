@@ -246,9 +246,19 @@ renderEntries(SIDE, "#sideList", "side");
 // ================= section nav highlight =================
 const tocLinks = [...document.querySelectorAll("#toc a")];
 const io = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) tocLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#"+e.target.id));
+  if (!e.isIntersecting) return;
+  tocLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#"+e.target.id));
+  // on phones the nav scrolls sideways: keep the current section's link in view
+  const on = tocLinks.find(a => a.classList.contains("on")), toc = document.getElementById("toc");
+  if (on && toc.scrollWidth > toc.clientWidth) toc.scrollTo({left: on.offsetLeft - toc.offsetLeft - 16, behavior: "smooth"});
 }), {rootMargin:"-40% 0px -55% 0px"});
 document.querySelectorAll(".cv-page section").forEach(s => io.observe(s));
+
+// ================= sticky offsets =================
+// The site header's height changes with the screen width and the phone's text size,
+// so measure it and let the section nav and side panel stick just below it.
+const siteHeader = document.querySelector(".site-header");
+if (siteHeader) new ResizeObserver(() => cvPage.style.setProperty("--site-nav-h", siteHeader.offsetHeight + "px")).observe(siteHeader);
 
 // ================= theme =================
 // The site's toggle swaps the light/dark class on <html>; the graph's colours are

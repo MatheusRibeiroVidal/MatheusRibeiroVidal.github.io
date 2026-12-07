@@ -12,11 +12,21 @@
 
         {# Menu links #}
         <div class="nav-links">
+            {#- On phones only three menu links fit: the last one that isn't the
+                current page gets .nav-link--extra, which the mobile CSS hides. -#}
+            {%- set_global extra_url = "" -%}
+            {%- if config.extra.menu | length > 3 -%}
+            {%- for item in config.extra.menu -%}
+            {%- set u = get_url(path=item.url) -%}
+            {%- set here = current_url is defined and current_url is starting_with(u) and u != config.base_url -%}
+            {%- if not here %}{% set_global extra_url = u %}{% endif -%}
+            {%- endfor -%}
+            {%- endif %}
             {% for item in config.extra.menu %}
             {% set item_url = get_url(path=item.url) %}
             {% set is_active = current_url is defined and current_url is starting_with(item_url) and item_url != config.base_url %}
             <a href="{{ item_url }}"
-               class="nav-link no-underline{% if is_active %} active{% endif %}"
+               class="nav-link no-underline{% if is_active %} active{% endif %}{% if item_url == extra_url %} nav-link--extra{% endif %}"
                {% if is_active %}aria-current="page"{% endif %}>{{ item.name }}</a>
             {% endfor %}
 

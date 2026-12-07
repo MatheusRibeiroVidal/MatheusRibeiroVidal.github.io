@@ -181,6 +181,16 @@ html:has(.cv-page) { scroll-behavior: smooth; scroll-padding-top: 7rem; }
   .cv-note{font-size:.8rem;color:var(--text-1);margin-top:.75rem;max-width:75ch}
 
   nav.toc { top: var(--site-nav-h); margin: 0 0 1.5rem; padding-left: 0; padding-right: 0; }
+  // Phones: one line that scrolls sideways instead of wrapping onto a second row
+  @media (max-width: 600px) {
+    nav.toc { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+    nav.toc::-webkit-scrollbar { display: none; }
+    // date and place go under the title instead of squeezing it into a narrow column
+    .entry-top { grid-template-columns: 1fr; }
+    .entry .when, .entry .where { text-align: left; white-space: normal; }
+    .entry .when { margin-top: .35rem; }
+    .badge { white-space: nowrap; }
+  }
   aside { top: calc(var(--site-nav-h) + 3.25rem); }
   .contact a:hover { color: var(--primary); }
   aside a:hover { text-decoration: underline; }

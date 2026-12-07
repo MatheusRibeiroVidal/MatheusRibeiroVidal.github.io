@@ -18,23 +18,6 @@ CONFIG_TOML="$ZOLA_PATH/config.toml"
 # HELPER FUNCTIONS
 # ============================================================================
 
-# Copy the CV from CV_SOURCE into zola/static/cv/
-sync_cv_file() {
-    if [[ -z "$CV_SOURCE" ]]; then
-        echo "Warning: CV_SOURCE not found in paths.config"
-        return
-    fi
-
-    local cv_dest_dir="$ZOLA_PATH/static/cv"
-    if [[ -f "$CV_SOURCE" ]]; then
-        mkdir -p "$cv_dest_dir"
-        cp -f "$CV_SOURCE" "$cv_dest_dir/CV_MatheusRibeiroVidal.pdf"
-        echo "[CV] Synced to website"
-    else
-        echo "Warning: CV file not found at $CV_SOURCE"
-    fi
-}
-
 sync_charmera() {
     if ! "$SCRIPT_DIR/sync_from_charmera.zsh"; then
         echo "Error: Sync from Charmera failed!"
@@ -124,7 +107,6 @@ if [[ "$MODE" == "serve" ]]; then
     sync_charmera
     sync_obsidian
     build_site
-    sync_cv_file
 
     # Start the Zola server and open the browser (Ctrl+C to stop)
     echo "Starting Zola server. Opening browser..."
@@ -139,7 +121,6 @@ if [[ "$MODE" == "build" ]]; then
 
     sync_charmera
     sync_obsidian
-    sync_cv_file
     update_timestamp
     build_site
     copy_public_to_docs
@@ -183,7 +164,6 @@ if [[ "$MODE" == "auto" ]]; then
         sync_obsidian
     fi
 
-    sync_cv_file
     update_timestamp
     build_site
     copy_public_to_docs

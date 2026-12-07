@@ -40,7 +40,6 @@ mrv/ (repository root)
 ├── builderserver.ps1              # PowerShell build orchestrator
 ├── *.zsh                          # macOS ports of the .bat/.ps1 scripts (shared setup in load_paths.zsh)
 ├── autobuild_random.zsh           # macOS: runs the auto-build once a day at a random time (via launchd)
-├── watch_cv.ps1                   # CV file watcher (auto-sync to website)
 ├── runwebsite.bat                 # Interactive Windows menu
 ├── sync_from_obsidian.bat         # Sync content from Obsidian vault
 ├── sync_from_charmera.bat         # Sync gallery photos
@@ -91,7 +90,6 @@ mrv/ (repository root)
 - `REPO_FOLDER` — Path to this repo
 - `CHARMERA_GALLERY_FOLDER` — Path to photo folder
 - `CHARMERA_INDEX_MD` — Path to charmera/_index.md in Obsidian
-- `CV_SOURCE` — Path to your CV file (used by `watch_cv.ps1`)
 
 ## Common Commands
 
@@ -127,7 +125,6 @@ runwebsite.bat
 .\builderserver.ps1 -auto    # Full automation: sync → build → commit → push
 
 # Start CV file watcher (run in separate PowerShell window)
-.\watch_cv.ps1              # Monitor CV file and auto-sync to website
 ```
 
 ### macOS Automation (zsh)
@@ -144,7 +141,6 @@ zsh ports of the Windows scripts, same behaviour and same `paths.config` (POSIX 
 
 ./sync_from_obsidian.zsh [--update_now]
 ./sync_from_charmera.zsh
-./watch_cv.zsh                # Poll the CV file and auto-sync to website
 ```
 
 `load_paths.zsh` is sourced by all of them: it loads `paths.config`, defines the `rsync` sync helper and holds `ZOLA_VERSION` (keep in sync with the workflows).

@@ -268,24 +268,6 @@ Smart automation workflow:
 
 **Key feature:** Smart `now.md` detection means archiving only happens when you actually update your current status, not on every build.
 
-### Script 5: `watch_cv.ps1` — CV File Watcher
-
-Syncs your CV file to the website during builds. Integrated into the build process.
-
-**What it does:**
-- Reads CV source path from `paths.config` (CV_SOURCE variable)
-- Automatically copies to `zola/static/cv/CV_MatheusRibeiroVidal.pdf` before each build
-
-**Configuration:**
-
-Configure the CV path in `paths.config`:
-
-```ini
-CV_SOURCE=/path/to/your/cv/file.pdf
-```
-
-See `paths.config.example` for the complete template with all required paths.
-
 ### macOS (zsh)
 
 Each Windows script has a zsh counterpart with the same behaviour, reading the same `paths.config` (with POSIX paths):
@@ -296,7 +278,6 @@ Each Windows script has a zsh counterpart with the same behaviour, reading the s
 | `builderserver.ps1 -serve` / `-build` / `-auto` | `./builderserver.zsh -serve` / `-build` / `-auto` |
 | `sync_from_obsidian.bat [--update_now]` | `./sync_from_obsidian.zsh [--update_now]` |
 | `sync_from_charmera.bat` | `./sync_from_charmera.zsh` |
-| `watch_cv.ps1` | `./watch_cv.zsh` |
 
 `load_paths.zsh` is shared setup sourced by the others (config loading, the pinned Zola version, the `rsync` helper).
 
@@ -392,12 +373,9 @@ OBSIDIAN_STATIC_FOLDER=C:\Users\[user]\Documents\Obsidian\MRVcom\website\static
 REPO_FOLDER=C:\Projects\mrv
 CHARMERA_GALLERY_FOLDER=C:\Users\[user]\Pictures\KodakCharmera\to_upload
 CHARMERA_INDEX_MD=C:\Users\[user]\Documents\Obsidian\MRVcom\website\content\charmera\_index.md
-CV_SOURCE=C:\Users\[user]\Documents\My_Files\Profissional\CVs\CV_MatheusRibeiroVidal_with_recommendations.pdf
 ```
 
 Update these paths to match your system before running any scripts.
-
-**CV_SOURCE** is used by `watch_cv.ps1` to monitor your CV file for changes and automatically sync it to the website.
 
 ### Obsidian Integration Tips
 

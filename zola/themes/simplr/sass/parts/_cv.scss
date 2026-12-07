@@ -63,9 +63,6 @@ html:has(.cv-page) { scroll-behavior: smooth; scroll-padding-top: 7rem; }
   nav.toc a{color:var(--text-1);text-decoration:none;padding:.1rem 0;border-bottom:2px solid transparent}
   nav.toc a:hover{color:var(--text-0)}
   nav.toc a.on{color:var(--text-0);border-bottom-color:var(--primary)}
-  nav.toc .sp{margin-left:auto}
-  nav.toc button{all:unset;cursor:pointer;color:var(--text-1)}
-  nav.toc button:hover{color:var(--text-0)}
 
   section{margin:0 0 2.75rem}
   h2.sec{font-family:var(--mono-font);font-weight:400;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-1);margin:0 0 1rem;display:flex;align-items:center;gap:.75rem}

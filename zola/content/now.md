@@ -13,4 +13,5 @@ Nowadays, I am:
 - Back in Munich, spending time with my girlfriend and friends;
 - Working on my master thesis with [Raylase](https://www.raylase.de/en).
 - Beginning my last semester at TUM. 
+- I just released my interactive [CV](https://ribeirovidal.com/cv/)! Check it out!
 

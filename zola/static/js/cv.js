@@ -175,7 +175,7 @@ function drawRanked(){
       .sort((a,b) => (b.rating||0)-(a.rating||0) || b.ev.length-a.ev.length || a.name.localeCompare(b.name));
     box.append("h3").text(c.name);
     box.selectAll(null).data(list).join("div").attr("class","row")
-      .html(s => `<span class="lbl">${s.name}</span><span>${isLang(s) ? `<span class="slots">${CEFR.slice(1).map((x,i)=>`<b title="${x}" style="${s.rating>i?`background:${css(c.c)}`:""}"></b>`).join("")}</span>` : `<span class="bar" style="width:${20*s.rating}%;background:${css(c.c)}"></span>`}</span><span class="n">${lvl(s)}</span>`)
+      .html(s => `<span class="lbl">${s.name}</span><span><span class="slots" style="grid-template-columns:repeat(${steps(s)},1fr)">${(isLang(s) ? CEFR : LEVELS).slice(1).map((x,i)=>`<b title="${x}" style="${s.rating>i?`background:${css(c.c)}`:""}"></b>`).join("")}</span></span><span class="n">${lvl(s)}</span>`)
       .on("click", (e,s) => selectSkill(s))
       .classed("hot", s => s===current);
   });

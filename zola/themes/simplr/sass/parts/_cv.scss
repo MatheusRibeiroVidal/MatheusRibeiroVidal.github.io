@@ -173,7 +173,6 @@ html:has(.cv-page) { scroll-behavior: smooth; scroll-padding-top: 7rem; }
   .row:hover .lbl{color:var(--primary)}
   .row .slots{display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
   .row .slots b{height:10px;background:var(--bg-2)}
-  .row .slots b:last-child{border-radius:0 4px 4px 0}
   .row .n{font-family:var(--mono-font);font-size:.72rem;color:var(--text-1)}
   .row.hot .lbl{color:var(--primary);font-weight:700}
   @media (max-width:560px){.row{grid-template-columns:minmax(0,1fr) 4.5rem 6rem;gap:.6rem}}

@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{#- Interactive CV. Content lives in zola/data/cv.json: this template renders the
+    static parts (header, publications, a plain skill list and JSON-LD for search
+    engines), and static/js/cv.js builds the timeline and the skill graph from it. -#}
+
+{% block wrap_class %}content-wrap content-wrap--wide{% endblock wrap_class %}
+
+{% block main_content %}
+{%- set cv = load_data(path="data/cv.json") -%}
+{%- set_global known = [] -%}{%- set_global langs = [] -%}
+{%- for c in cv.tree %}{% for b in c.branches %}{% for s in b.skills -%}
+  {%- if c.id == "lang" %}{% set_global langs = langs | concat(with=s.name) %}{% else %}{% set_global known = known | concat(with=s.name) %}{% endif -%}
+{%- endfor %}{% endfor %}{% endfor %}
+{#- professional profiles from the footer socials (not e-mail or Instagram) -#}
+{%- set_global same_as = [] -%}
+{%- for s in config.extra.socials %}{% if s.name not in ["email", "instagram"] %}{% set_global same_as = same_as | concat(with=s.url) %}{% endif %}{% endfor %}
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Person",
+ "name": "Matheus Ribeiro Vidal",
+ "jobTitle": "Mechanical Simulation Engineer / Aerodynamicist",
+ "url": {{ current_url | json_encode | safe }},
+ "address": {"@type": "PostalAddress", "addressLocality": "Munich", "addressCountry": "DE"},
+ "alumniOf": [{"@type": "CollegeOrUniversity", "name": "University of Brasília"},
+              {"@type": "CollegeOrUniversity", "name": "Technical University of Munich"}],
+ "sameAs": {{ same_as | json_encode | safe }},
+ "knowsAbout": {{ known | json_encode | safe }},
+ "knowsLanguage": {{ langs | json_encode | safe }}}
+</script>
+
+<main class="cv-page">
+  <header class="head">
+    <div>
+      <h1>Matheus Ribeiro Vidal</h1>
+      <div class="role">Mechanical Simulation Engineer / Aerodynamicist</div>
+      <div class="contact">
+        <span>Munich, Germany</span>
+        <a href="mailto:matheus@ribeirovidal.com">matheus@ribeirovidal.com</a>
+        <a href="https://www.linkedin.com/in/matheusribeirovidal/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="/projects/">Projects</a>
+      </div>
+    </div>
+  </header>
+
+  <p class="summary">CFD &amp; CAE engineer and aerodynamicist with 3+ years in simulation work (Prysmian: structural, thermal and electromagnetic simulations for subsea systems), aerodynamic research (UnB: ground-effect wing design through parametric modeling), and an ongoing MSc in Computational Mechanics at TUM. Specialised in turbulence modelling (RANS/LES), CFD workflow automation and validation.</p>
+
+  <div class="facts">
+    <div class="fact"><b>3+ yrs</b><span>simulation &amp; CFD work</span></div>
+    <div class="fact"><b>2</b><span>peer-reviewed papers (2024)</span></div>
+    <blockquote class="fact quote">
+      <p>“His capacity to bridge theoretical knowledge with practical application is rare and sets him apart.”</p>
+      <footer><b>Marianna Broseguini</b> · Product Development and Methodology Coordinator, Prysmian</footer>
+    </blockquote>
+    <blockquote class="fact quote">
+      <p>“His ability to quickly grasp new software and adapt to evolving project requirements was particularly noteworthy.”</p>
+      <footer><b>Filipe Cestari Coutinho, M.Sc.</b> · Senior Specialist, Simulations, Prysmian</footer>
+    </blockquote>
+  </div>
+  <p class="cv-note letters">Full recommendation letters are available upon request.</p>
+
+  <nav class="toc" id="toc">
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#side">Side projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#publications">Publications</a>
+    <span class="sp"></span>
+    <button onclick="window.print()">Print</button>
+  </nav>
+
+  <section id="experience">
+    <h2 class="sec">Experience</h2>
+    <div class="timeline" id="expList"></div>
+  </section>
+
+  <section id="education">
+    <h2 class="sec">Education</h2>
+    <div class="timeline" id="eduList"></div>
+  </section>
+
+  <section id="side">
+    <h2 class="sec">Side projects</h2>
+    <div class="timeline" id="sideList"></div>
+  </section>
+
+  <section id="skills">
+    <h2 class="sec">Skills</h2>
+    <!-- The same skills as plain HTML, for screen readers and parsers that do not run JavaScript. -->
+    <div class="sr-only">
+      {%- for id in ["mech", "code", "game", "lang"] %}{% for c in cv.tree %}{% if c.id == id %}
+      <h3>{{ c.name }}</h3>
+      {%- for b in c.branches %}
+      {%- if b.name %}<h4>{{ b.name }}</h4>{% endif %}
+      <ul>{% for s in b.skills %}<li>{{ s.name }}: {% if c.id == "lang" %}{{ cv.cefr[s.rating] }}{% else %}{{ cv.levels[s.rating] }}{% endif %}</li>{% endfor %}</ul>
+      {%- endfor %}
+      {%- endif %}{% endfor %}{% endfor %}
+    </div>
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="View">
+        <button id="vGraph" aria-pressed="true">Graph</button>
+        <button id="vRank" aria-pressed="false">Ranked</button>
+      </div>
+    </div>
+    <div class="layout">
+      <div class="stage" id="stage">
+        <svg id="graph" viewBox="-480 -480 960 960" role="img" aria-label="Radial skill graph"></svg>
+        <div id="ranked"></div>
+        <div id="tip"></div>
+      </div>
+      <aside id="panel" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section id="publications">
+    <h2 class="sec">Publications</h2>
+    <div class="pub">
+      <div class="yr">Sep 2024</div>
+      <div>
+        <h3>Numerical Exploration on the Effect of the Hydrodynamic Drag Coefficient Upon Topside Loading in Steel Tube Umbilical Risers</h3>
+        <p>M. R. Vidal &amp; F. C. Coutinho · CBCFD 2024, Vitória · <a href="https://doi.org/10.17648/cbcfd-2024-192052" target="_blank" rel="noopener">doi</a> · <a href="/projects/cbcfd2024/">project page</a></p>
+      </div>
+    </div>
+    <div class="pub">
+      <div class="yr">Jul 2024</div>
+      <div>
+        <h3>Numerical Simulation of Turbulent Flows over Multi-Element Wings in Ground Effect for Downforce Generation</h3>
+        <p>M. R. Vidal, A. M. Giolo &amp; B. G. Pimenta · CONEM 2024, Natal · <a href="https://doi.org/10.26678/abcm.conem2024.con24-0426" target="_blank" rel="noopener">doi</a> · <a href="/projects/pg2/">project page</a></p>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="interests">
+    <h2 class="sec">Interests</h2>
+    <div class="interests"><span>Motorsports</span><span>Automotive</span><span>Aerospace</span><span>Offshore &amp; Marine</span><span>Renewable energy</span><span>CFD research</span></div>
+  </section>
+</main>
+
+<script id="cv-data" type="application/json">{{ cv | json_encode | safe }}</script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="{{ get_url(path='js/cv.js', cachebust=true) | safe }}"></script>
+{% endblock main_content %}

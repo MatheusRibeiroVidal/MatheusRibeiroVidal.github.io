@@ -175,7 +175,7 @@ function drawRanked(){
       .sort((a,b) => (b.rating||0)-(a.rating||0) || b.ev.length-a.ev.length || a.name.localeCompare(b.name));
     box.append("h3").text(c.name);
     box.selectAll(null).data(list).join("div").attr("class","row")
-      .html(s => `<span class="lbl">${s.name}</span><span>${isLang(s) ? `<span class="slots">${CEFR.slice(1).map((x,i)=>`<b title="${x}" style="${s.rating>i?`background:${css(c.c)}`:""}"></b>`).join("")}</span>` : `<span class="bar" style="width:${20*s.rating}%;background:${css(c.c)}"></span>`}</span><span class="n">${lvl(s)}</span>`)
+      .html(s => `<span class="lbl">${s.name}</span><span><span class="slots" style="grid-template-columns:repeat(${steps(s)},1fr)">${(isLang(s) ? CEFR : LEVELS).slice(1).map((x,i)=>`<b title="${x}" style="${s.rating>i?`background:${css(c.c)}`:""}"></b>`).join("")}</span></span><span class="n">${lvl(s)}</span>`)
       .on("click", (e,s) => selectSkill(s))
       .classed("hot", s => s===current);
   });
@@ -246,9 +246,19 @@ renderEntries(SIDE, "#sideList", "side");
 // ================= section nav highlight =================
 const tocLinks = [...document.querySelectorAll("#toc a")];
 const io = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) tocLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#"+e.target.id));
+  if (!e.isIntersecting) return;
+  tocLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#"+e.target.id));
+  // on phones the nav scrolls sideways: keep the current section's link in view
+  const on = tocLinks.find(a => a.classList.contains("on")), toc = document.getElementById("toc");
+  if (on && toc.scrollWidth > toc.clientWidth) toc.scrollTo({left: on.offsetLeft - toc.offsetLeft - 16, behavior: "smooth"});
 }), {rootMargin:"-40% 0px -55% 0px"});
 document.querySelectorAll(".cv-page section").forEach(s => io.observe(s));
+
+// ================= sticky offsets =================
+// The site header's height changes with the screen width and the phone's text size,
+// so measure it and let the section nav and side panel stick just below it.
+const siteHeader = document.querySelector(".site-header");
+if (siteHeader) new ResizeObserver(() => cvPage.style.setProperty("--site-nav-h", siteHeader.offsetHeight + "px")).observe(siteHeader);
 
 // ================= theme =================
 // The site's toggle swaps the light/dark class on <html>; the graph's colours are

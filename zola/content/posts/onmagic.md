@@ -16,7 +16,7 @@ toc = false
 
 Ooh boy, have I got some things to say.
 
-First of all, I think I already made clear in this website how much I enjoy games, and specially boardgames. 
+First of all, I think I already made clear in this website how much I enjoy games, and specially boardgames. I believe that play 
 
 - Why I got into Magic
 - talk about my general feelings as a relatively new MTG player
